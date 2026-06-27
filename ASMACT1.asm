@@ -1,0 +1,188 @@
+;  CPE4631 - COMPUTER ORGANIZATION AND ARCHITECTURE
+;  with ASSEMBLY LANGUAGE PROGRAMMING
+;  Author: Smith Gabijan
+
+DATA_SEG SEGMENT
+    TITLE1  DB 'CEBU INSTITUTE OF TECHNOLOGY UNIVERSITY', '$'
+    TITLE2  DB 'CPE463 - H2', '$'
+    TITLE3  DB 'COMPUTER ORGANIZATION AND ARCHITECTURE', '$'
+    TITLE4  DB 'ASSEMBLY LANGUAGE PROGRAMMING', '$'
+    NAME1   DB 'SMITH GABIJAN ', '$'
+    MYMESSAGE DB 'I LOVE YOU!', '$'
+DATA_SEG ENDS
+
+CODE_SEG SEGMENT
+ASSUME CS:CODE_SEG, DS:DATA_SEG
+
+START:
+    MOV AX, DATA_SEG
+    MOV DS, AX
+
+    ; clear screen
+    MOV AX, 03H
+    INT 10H
+
+    ; HEADER BACKGROUND BOX
+    MOV AX, 0600H
+    MOV BH, 32H
+    MOV CH, 1
+    MOV CL, 5
+    MOV DH, 3
+    MOV DL, 74
+    INT 10H
+    
+    MOV AX, 0600H
+    MOV BH, 61H
+    MOV CH, 2
+    MOV CL, 12
+    MOV DH, 3
+    MOV DL, 67
+    INT 10H
+
+    MOV AH, 02H
+    MOV BH, 0
+    MOV DH, 2
+    MOV DL, 20
+    INT 10H
+    MOV AH, 09H
+    LEA DX, TITLE1
+    INT 21H
+
+    ; BODY BOX
+    MOV AX, 0600H
+    MOV BH, 2AH
+    MOV CH, 8
+    MOV CL, 11
+    MOV DH, 15
+    MOV DL, 64
+    INT 10H
+
+    MOV AX, 0600H
+    MOV BH, 4AH
+    MOV CH, 10
+    MOV CL, 14
+    MOV DH, 17
+    MOV DL, 68
+    INT 10H
+
+    MOV AH, 02H
+    MOV BH, 0
+    MOV DH, 10
+    MOV DL, 33
+    INT 10H
+    MOV AH, 09H
+    LEA DX, TITLE2
+    INT 21H
+
+    MOV AH, 02H
+    MOV DH, 12
+    MOV DL, 15
+    INT 10H
+    MOV AH, 09H
+    LEA DX, TITLE3
+    INT 21H
+
+    MOV AH, 02H
+    MOV DH, 14
+    MOV DL, 25
+    INT 10H
+    MOV AH, 09H
+    LEA DX, TITLE4
+    INT 21H
+
+    ; FOOTER BOX
+    MOV AX, 0600H
+    MOV BH, 10H
+    MOV CH, 21
+    MOV CL, 3
+    MOV DH, 22
+    MOV DL, 20
+    INT 10H
+
+    MOV AX, 0600H
+    MOV BH, 2FH
+    MOV CH, 22
+    MOV CL, 2
+    MOV DH, 23
+    MOV DL, 25
+    INT 10H
+
+    MOV AH, 02H
+    MOV BH, 0
+    MOV DH, 22
+    MOV DL, 5
+    INT 10H
+    MOV AH, 09H
+    LEA DX, NAME1
+    INT 21H
+
+    ; HEART SHAPE
+    MOV AX, 0600H
+    MOV BH, 40H
+    MOV CH, 19
+    MOV CL, 65
+    MOV DH, 19
+    MOV DL, 66
+    INT 10H
+
+    MOV AX, 0600H
+    MOV BH, 40H
+    MOV CH, 19
+    MOV CL, 69
+    MOV DH, 19
+    MOV DL, 70
+    INT 10H
+
+    MOV AX, 0600H
+    MOV BH, 40H
+    MOV CH, 20
+    MOV CL, 64
+    MOV DH, 20
+    MOV DL, 71
+    INT 10H
+
+    MOV AX, 0600H
+    MOV BH, 40H
+    MOV CH, 21
+    MOV CL, 65
+    MOV DH, 21
+    MOV DL, 70
+    INT 10H
+
+    MOV AX, 0600H
+    MOV BH, 40H
+    MOV CH, 22
+    MOV CL, 66
+    MOV DH, 22
+    MOV DL, 69
+    INT 10H
+
+    MOV AH, 02H
+    MOV BH, 0
+    MOV DH, 22
+    MOV DL, 5
+    INT 10H
+    MOV AH, 09H
+    LEA DX, NAME1
+    INT 21H
+    
+    MOV AH, 02H
+    MOV DH, 23
+    MOV DL, 30
+    MOV BL, 0CH
+    INT 10H
+    MOV AH, 09H
+    LEA DX, MYMESSAGE
+    INT 21H
+
+    ; wait for key
+    MOV AH, 0
+    INT 16H
+
+    ; exit
+    MOV AH, 4CH
+    MOV AL, 0
+    INT 21H
+
+CODE_SEG ENDS
+END START
